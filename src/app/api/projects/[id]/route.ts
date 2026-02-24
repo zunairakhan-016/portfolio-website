@@ -6,13 +6,13 @@ import { getAdminUser } from '@/lib/auth';
 
 export async function PUT(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const admin = await getAdminUser();
         if (!admin) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-        const id = params.id;
+        const { id } = await params;
         const formData = await req.formData();
         const title = formData.get('title') as string;
         const description = formData.get('description') as string;
@@ -61,13 +61,13 @@ export async function PUT(
 
 export async function DELETE(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const admin = await getAdminUser();
         if (!admin) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-        const id = params.id;
+        const { id } = await params;
         await connectDB();
         const project = await Project.findById(id);
         if (!project) return NextResponse.json({ error: 'Project not found' }, { status: 404 });

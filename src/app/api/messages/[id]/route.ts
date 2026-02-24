@@ -5,13 +5,13 @@ import { getAdminUser } from '@/lib/auth';
 
 export async function PATCH(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const admin = await getAdminUser();
         if (!admin) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-        const id = params.id;
+        const { id } = await params;
         const { isRead } = await req.json();
 
         await connectDB();
@@ -34,13 +34,13 @@ export async function PATCH(
 
 export async function DELETE(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         const admin = await getAdminUser();
         if (!admin) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-        const id = params.id;
+        const { id } = await params;
         await connectDB();
         const deletedMessage = await Message.findByIdAndDelete(id);
 
