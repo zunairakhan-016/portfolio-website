@@ -40,7 +40,7 @@ export default function Hero({ profile }: HeroProps) {
                         <h2 className="text-2xl md:text-3xl font-bold text-foreground/90 mb-6">
                             {title || "Full Stack Developer"}
                         </h2>
-                        <p className="text-lg text-foreground/70 mb-10 max-w-xl leading-relaxed">
+                        <p className="text-lg text-foreground/70 mb-10 max-w-xl leading-relaxed text-justify">
                             {bio || "Crafting digital experiences with modern technologies. Specialized in building scalable web applications and elegant user interfaces."}
                         </p>
 
