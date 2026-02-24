@@ -61,7 +61,7 @@ export default function ContactForm() {
                                 </div>
                                 <div className="flex flex-col">
                                     <h4 className="text-foreground font-bold text-lg">Email Me</h4>
-                                    <p className="text-foreground/60 font-medium">hello@yourdomain.com</p>
+                                    <p className="text-foreground/60 font-medium">haider15012004@gmail.com</p>
                                 </div>
                             </div>
                         </div>
