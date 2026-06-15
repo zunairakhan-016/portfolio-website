@@ -12,7 +12,7 @@ import ServiceWorker from "@/components/ServiceWorker";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Haider's Portfolio",
+  title: "Zunaira's Portfolio",
   description: "Explore my projects, skills, and experience in full stack development.",
 
   manifest: "/manifest.webmanifest",
